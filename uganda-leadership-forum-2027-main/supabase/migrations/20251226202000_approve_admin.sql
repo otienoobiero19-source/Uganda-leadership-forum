@@ -1,0 +1,1 @@
+-- No approved-address allowlist. Every authenticated account can view the list.

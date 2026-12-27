@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798271685705,
+      "tag": "0000_create_registrations",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798276590524,
+      "tag": "0001_admin_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798278200000,
+      "tag": "0002_approve_admin",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-gold: var(--gold);
+  --color-lime: var(--lime);
+  --color-forest: var(--forest);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+  /* Brand palette */
+  --gold: oklch(0.844 0.169 89.7);
+  --lime: oklch(0.712 0.164 125.4);
+  --forest: oklch(0.368 0.064 174.8);
+  --line: oklch(0.308 0.031 128.6);
+  --ink: oklch(0.145 0 0);
+
+  --background: oklch(0.115 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.181 0.01 145.1);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: var(--forest);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--card);
+  --muted-foreground: oklch(0.799 0.018 131.9);
+  --accent: var(--line);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.732 0.165 28.3);
+  --destructive-foreground: var(--ink);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--gold);
+  --chart-1: var(--gold);
+  --chart-2: var(--lime);
+  --chart-3: var(--forest);
+  --chart-4: var(--muted-foreground);
+  --chart-5: var(--foreground);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--line);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--gold);
+
+  --shadow-cta: 0 10px 28px -10px color-mix(in oklab, var(--gold) 65%, transparent);
+  --shadow-cta-hover: 0 16px 36px -10px color-mix(in oklab, var(--gold) 80%, transparent);
+  --shadow-panel:
+    0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent) inset,
+    0 28px 60px -28px color-mix(in oklab, black 90%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--forest) 45%, transparent);
+  --gradient-hero: linear-gradient(
+    90deg,
+    color-mix(in oklab, black 92%, transparent) 0%,
+    color-mix(in oklab, black 68%, transparent) 48%,
+    color-mix(in oklab, var(--forest) 80%, transparent) 100%
+  );
+  --gradient-why: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--forest) 70%, black) 0%,
+    color-mix(in oklab, var(--forest) 28%, black) 55%,
+    var(--background) 100%
+  );
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-padding-top: 1rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  /* Small uppercase label above headings and under numbers */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+
+  .safe-x {
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 1.05rem 1.75rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-cta);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      filter 0.18s ease;
+    cursor: pointer;
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: var(--shadow-cta-hover);
+  }
+  .btn-gold:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-cta);
+  }
+  .btn-gold:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+  .btn-gold:disabled {
+    opacity: 0.65;
+    cursor: progress;
+    transform: none;
+    filter: none;
+    box-shadow: none;
+  }
+
+  .topo {
+    background-image: url("/topo.svg");
+    background-size: 600px 600px;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(180deg, transparent 55%, color-mix(in oklab, black 70%, transparent) 100%),
+      var(--gradient-hero);
+  }
+
+  .bg-why {
+    background: var(--gradient-why);
+  }
+
+  .stripe-band {
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--lime) 55%, var(--forest));
+  }
+
+  .bar-strip {
+    background: color-mix(in oklab, var(--forest) 55%, transparent);
+  }
+
+  .shadow-panel {
+    box-shadow: var(--shadow-panel);
+  }
+
+  .card-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 3rem;
+    background: var(--gold);
+    transition: width 0.35s ease;
+  }
+
+  .why-card {
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      opacity 0.7s ease;
+  }
+  .why-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--gold) 55%, var(--line));
+    box-shadow: var(--shadow-panel);
+  }
+  .why-card:hover .card-accent {
+    width: 100%;
+  }
+
+  .slide {
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+  .slide[data-active="true"] {
+    opacity: 1;
+  }
+  .kenburns {
+    animation: kenburns 14s ease-in-out infinite alternate;
+  }
+
+  /* Dark gradient stand-ins shown behind each photo while it loads */
+  .ph-0 {
+    background:
+      radial-gradient(90% 70% at 80% 20%, color-mix(in oklab, var(--forest) 90%, transparent), transparent 70%),
+      linear-gradient(135deg, var(--background), color-mix(in oklab, var(--forest) 45%, black));
+  }
+  .ph-1 {
+    background:
+      radial-gradient(70% 60% at 20% 80%, color-mix(in oklab, var(--gold) 22%, transparent), transparent 70%),
+      linear-gradient(200deg, color-mix(in oklab, var(--forest) 60%, black), var(--background));
+  }
+  .ph-2 {
+    background:
+      radial-gradient(80% 70% at 70% 70%, color-mix(in oklab, var(--lime) 26%, transparent), transparent 70%),
+      linear-gradient(160deg, var(--card), color-mix(in oklab, var(--forest) 55%, black));
+  }
+  .ph-3 {
+    background:
+      radial-gradient(60% 60% at 30% 25%, color-mix(in oklab, var(--forest) 95%, transparent), transparent 75%),
+      linear-gradient(20deg, var(--background), var(--line));
+  }
+  .ph-4 {
+    background:
+      radial-gradient(90% 80% at 85% 85%, color-mix(in oklab, var(--gold) 16%, transparent), transparent 65%),
+      radial-gradient(70% 60% at 10% 10%, color-mix(in oklab, var(--forest) 80%, transparent), transparent 70%),
+      var(--background);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.8rem 0.9rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .field::placeholder {
+    color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold) 40%, transparent);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+
+  [data-reveal] {
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease,
+      border-color 0.25s ease;
+  }
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* Google's dark sign-in button colours (brand rule); unlayered so it wins over the button variant. */
+.btn-google,
+.btn-google:hover {
+  background: #131314;
+  border-color: #8e918f;
+  color: #e3e3e3;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+}

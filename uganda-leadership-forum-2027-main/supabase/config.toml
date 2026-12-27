@@ -1,0 +1,14 @@
+project_id = "gzrizzoouonnksofeubf"
+
+[auth]
+site_url = "http://127.0.0.1:8080"
+additional_redirect_urls = [
+  "http://127.0.0.1:8080/**",
+  "http://127.0.0.1:8080/auth/callback",
+  "http://127.0.0.1:8080/auth/reset",
+]
+
+[auth.email]
+enabled = true
+double_confirm_changes = true
+enable_confirmations = false
